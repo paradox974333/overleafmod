@@ -1,0 +1,22 @@
+services:
+  neuragent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: neuragent
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_APP_URL: "http://localhost:3000"
+      LLM_PROVIDER: "${LLM_PROVIDER:-openrouter}"
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
+      OPENROUTER_MODEL: "${OPENROUTER_MODEL:-openai/gpt-oss-120b:nitro}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.0-flash}"
+      MCP_SERVER_URL: "${MCP_SERVER_URL:-}"
+      OVERLEAF_ROOT: "${OVERLEAF_ROOT:-./overleaf-main}"
+    volumes:
+      - ./storage:/app/storage
+      - ./overleaf-main:/app/overleaf-main
+    restart: unless-stopped

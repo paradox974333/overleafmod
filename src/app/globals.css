@@ -1,0 +1,272 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  body {
+    @apply bg-background-primary text-text-primary;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar for dark mode */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-panel-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-tertiary;
+  }
+}
+
+@layer components {
+
+  /* Purple gradient button */
+  .btn-purple-gradient {
+    @apply bg-gradient-to-r from-purple-primary to-purple-secondary;
+    @apply text-white font-medium px-4 py-2 rounded-lg;
+    @apply hover:shadow-purple-glow transition-all duration-200;
+    @apply active:scale-95;
+  }
+
+  /* Component Styles */
+
+  /* Deep Action Button */
+  .btn-deep-action {
+    @apply px-4 py-2 rounded-lg font-medium text-sm;
+    @apply bg-gradient-to-r from-purple-600 to-purple-500;
+    @apply text-white;
+    @apply hover:from-purple-700 hover:to-purple-600;
+    @apply transition-all duration-200;
+  }
+
+  /* Deep Action Badge */
+  .badge-deep-action {
+    @apply inline-block px-2 py-0.5 rounded text-2xs font-semibold;
+    @apply bg-purple-primary/20 text-purple-secondary;
+    @apply border border-purple-primary/40;
+  }
+
+  /* Success Banner */
+  .success-banner {
+    @apply flex items-center gap-2 p-3 rounded-lg;
+    @apply bg-green-primary/10 border border-green-primary/30;
+  }
+
+  /* Thinking Indicator */
+  .thinking-indicator {
+    @apply flex items-center gap-2 text-sm;
+  }
+
+  .thinking-dot {
+    @apply w-2 h-2 rounded-full bg-green-primary;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Step Badge Variants */
+  .step-badge {
+    @apply inline-flex items-center justify-center;
+    @apply px-3 py-1 rounded-md text-xs font-bold;
+    @apply transition-all duration-200;
+  }
+
+  .step-badge-purple {
+    @apply bg-gradient-to-r from-purple-600 to-purple-500;
+    @apply text-white;
+  }
+
+  .step-badge-green {
+    @apply bg-gradient-to-r from-green-600 to-green-500;
+    @apply text-white;
+  }
+
+  .step-badge-outline {
+    @apply border-2 border-purple-primary/40;
+    @apply text-purple-secondary bg-transparent;
+  }
+
+  /* Code Editor Styles */
+  .code-editor {
+    @apply font-mono text-sm bg-background-code;
+    @apply overflow-auto;
+  }
+
+  .code-line {
+    @apply flex items-start;
+    @apply hover:bg-panel-hover/30;
+    @apply transition-colors duration-150;
+  }
+
+  .code-line-number {
+    @apply select-none text-text-tertiary text-xs;
+    @apply w-12 text-right pr-4 flex-shrink-0;
+  }
+
+  .code-line-content {
+    @apply flex-1 pr-4;
+    @apply whitespace-pre;
+  }
+
+  /* Syntax Highlighting */
+  .syntax-comment {
+    color: #6A9955;
+  }
+
+  .syntax-string {
+    color: #CE9178;
+  }
+
+  .syntax-keyword {
+    color: #C586C0;
+  }
+
+  .syntax-function {
+    color: #DCDCAA;
+  }
+
+  .syntax-variable {
+    color: #9CDCFE;
+  }
+
+  .syntax-number {
+    color: #B5CEA8;
+  }
+
+  .syntax-tag {
+    color: #569CD6;
+  }
+
+  .syntax-attribute {
+    color: #9CDCFE;
+  }
+
+  /* Toolbar Button */
+  .toolbar-btn {
+    @apply px-3 py-1.5 rounded-md text-sm font-medium;
+    @apply transition-colors duration-200;
+  }
+
+  .toolbar-btn-active {
+    @apply bg-purple-primary text-white;
+  }
+
+  .toolbar-btn-inactive {
+    @apply bg-panel-hover text-text-secondary;
+    @apply hover:bg-panel-border hover:text-text-primary;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply bg-background-secondary border border-panel-border;
+    @apply text-text-primary placeholder:text-text-tertiary;
+    @apply rounded-lg px-4 py-2;
+    @apply focus:outline-none focus:border-purple-primary focus:ring-1 focus:ring-purple-primary;
+    @apply transition-all duration-200;
+  }
+
+  /* Code editor */
+  .code-editor {
+    @apply bg-code-bg text-text-code font-mono text-sm;
+    @apply overflow-auto;
+  }
+
+  .code-line {
+    @apply flex items-start;
+  }
+
+  .code-line-number {
+    @apply text-code-lineNumber text-right pr-4 pl-4 select-none;
+    @apply min-w-[60px];
+  }
+
+  .code-line-content {
+    @apply flex-1 pr-4;
+  }
+
+  /* Toolbar button */
+  .toolbar-btn {
+    @apply px-3 py-1.5 rounded text-sm;
+    @apply hover:bg-panel-hover transition-colors duration-150;
+    @apply text-text-secondary hover:text-text-primary;
+  }
+
+  .toolbar-btn.active {
+    @apply bg-panel-hover text-text-primary;
+  }
+}
+
+@layer utilities {
+
+  /* Gradient text */
+  .text-gradient-purple {
+    @apply bg-gradient-to-r from-purple-primary to-purple-secondary;
+    @apply bg-clip-text text-transparent;
+  }
+
+  /* Glassmorphism effect */
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(20, 20, 20, 0.8);
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Custom animations */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Font imports */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
